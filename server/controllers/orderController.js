@@ -1,5 +1,6 @@
 import cloudinary from "../configs/cloudinary.js"
 import Product from "../models/product.model.js"
+import Order from "../models/Order.js"
 import streamifier from "streamifier"
 
 
@@ -140,3 +141,42 @@ export const changeStock = async (req, res) => {
       res.status(500).json({ success: false, message: "Something went wrong" })
     }
   }
+
+export const placeOrderCOD = async (req, res) => {
+    try {
+        const userId = req.user.id
+        const { items, amount } = req.body
+
+        if (!Array.isArray(items) || items.length === 0) {
+            return res.status(400).json({ success: false, message: "Order items are required" })
+        }
+
+        if (typeof amount !== "number") {
+            return res.status(400).json({ success: false, message: "Order amount is required" })
+        }
+
+        const order = await Order.create({
+            userId,
+            items,
+            amount,
+            paymentType: "COD",
+            isPaid: false,
+        })
+
+        res.status(201).json({ success: true, order })
+    } catch (error) {
+        console.error("placeOrderCOD error:", error.message)
+        res.status(500).json({ success: false, message: "Something went wrong" })
+    }
+}
+
+export const getUserOrders = async (req, res) => {
+    try {
+        const query = req.user?.id ? { userId: req.user.id } : {}
+        const orders = await Order.find(query).sort({ createdAt: -1 })
+        res.status(200).json({ success: true, orders })
+    } catch (error) {
+        console.error("getUserOrders error:", error.message)
+        res.status(500).json({ success: false, message: "Something went wrong" })
+    }
+}

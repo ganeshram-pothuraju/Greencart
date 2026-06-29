@@ -32,7 +32,7 @@ export const sellerLogin = async (req, res) => {
 }
 
 
-export const isASellerAuth = async (req, res) => {
+export const isSellerAuth = async (req, res) => {
     try {
         
      return res.status(200).json({ success: true })

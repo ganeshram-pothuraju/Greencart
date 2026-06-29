@@ -2,7 +2,9 @@ import express from 'express'
 import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import connectDB from './configs/db.js'
-import 'dotenv/config'
+import dotenv from 'dotenv'
+import path from 'path'
+import { fileURLToPath } from 'url'
 import userRouter from './routes/userRoute.js' 
 import sellerRouter from './routes/sellerRoute.js' 
 import connectCloudinary from './configs/cloudinary.js'
@@ -10,6 +12,8 @@ import productRouter from './routes/productRoute.js'
 import cartRouter from './routes/cartRoute.js'
 import addressRouter from './routes/addressRoute.js'
 import orderRouter from './routes/orderRoute.js'
+
+dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '.env') })
 
 const app = express()
 const port = process.env.PORT || 4000

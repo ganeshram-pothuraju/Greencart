@@ -1,4 +1,22 @@
-import Address from "../models/address.model.js"
+import User from "../models/user.model.js"
+
+export const updateCart = async (req, res) => {
+    try {
+        const userId = req.user.id
+        const { cartItems } = req.body
+
+        if (!cartItems || typeof cartItems !== "object") {
+            return res.status(400).json({ success: false, message: "cartItems is required" })
+        }
+
+        await User.findByIdAndUpdate(userId, { cartItems }, { new: true })
+
+        res.status(200).json({ success: true, message: "Cart updated successfully" })
+    } catch (error) {
+        console.error("Cart update error:", error.message)
+        res.status(500).json({ success: false, message: "Something went wrong" })
+    }
+}
 
 export const addAddress = async (req, res) => {
     try {
