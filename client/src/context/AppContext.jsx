@@ -5,7 +5,7 @@ import toast from "react-hot-toast"
 import axios from "axios"
 
 axios.defaults.withCredentials = true;
-axios.defaults.baseURL = import.meta.env.VITE_BACKEND-URL;
+axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL;
 
 // createContext is used to create custom context hook
 export const AppContext = createContext();
